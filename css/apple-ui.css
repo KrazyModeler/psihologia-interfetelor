@@ -1,0 +1,197 @@
+/* Apple-style layer for everything outside the devices: title, buttons, navigation,
+   details sheet, code window, labels. Loaded last, so it overrides style.css.
+   System font (SF where available, Inter otherwise), frosted glass, the deck's orange as tint. */
+:root {
+  --ink: #1d1d1f;
+  --ink-2: #1d1d1f;
+  --muted: #6e6e73;
+  --head: var(--sys);
+  --body: var(--sys);
+  --glass: rgba(255, 255, 255, 0.66);
+  --glass-edge: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 10px 30px rgba(0, 0, 0, 0.08), inset 0 0.5px 0 rgba(255, 255, 255, 0.9);
+  --blur: saturate(180%) blur(22px);
+}
+body { -webkit-font-smoothing: antialiased; font-family: var(--sys); }
+
+/* key caps, everywhere outside the code */
+kbd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 19px; height: 19px; padding: 0 5px;
+  border-radius: 5px; background: rgba(0, 0, 0, 0.06); box-shadow: inset 0 -0.5px 0 rgba(0, 0, 0, 0.12);
+  font: 600 11px var(--sys); color: var(--muted); letter-spacing: 0;
+}
+
+/* ------------------------------------------------ title block */
+#slide .idx { font: 600 14px var(--sys); letter-spacing: -0.01em; text-transform: none; color: var(--accent); margin-bottom: 12px; }
+#slide h1 { font: 700 clamp(36px, 3.8vw, 58px)/1.04 var(--sys); letter-spacing: -0.035em; color: var(--ink); }
+#slide p { font: 400 clamp(17px, 1.3vw, 21px)/1.42 var(--sys); letter-spacing: -0.01em; color: var(--muted); }
+#slide .hook {
+  font: 500 clamp(13px, 0.95vw, 14.5px)/1 var(--sys); color: var(--ink); letter-spacing: -0.005em;
+  background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border: 0; box-shadow: var(--glass-edge); padding: 9px 15px 9px 12px;
+}
+body.hero-mode #slide h1 { font-size: clamp(58px, 7.6vw, 124px); letter-spacing: -0.05em; line-height: 0.96; }
+body.hero-mode #slide .idx { font-size: 15px; }
+
+/* ------------------------------------------------ demo toolbar (bottom-left) */
+.feedback { font: 500 14.5px/1.45 var(--sys); letter-spacing: -0.01em; color: var(--ink); }
+.feedback b { color: var(--accent); font-weight: 600; }
+.feedback .hint { color: var(--muted); opacity: 1; font-weight: 400; }
+.actions {
+  display: inline-flex; padding: 5px; gap: 3px; border-radius: 16px;
+  background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--glass-edge);
+}
+.actions button, .act input {
+  font: 500 14px var(--sys); letter-spacing: -0.01em; height: 36px; padding: 0 13px; border-radius: 11px;
+  border: 0; background: transparent; color: var(--ink); gap: 8px;
+}
+.actions button:hover { background: rgba(0, 0, 0, 0.055); border-color: transparent; }
+.actions button:active { transform: scale(0.97); }
+.actions button.primary { background: var(--ink); color: #fff; }
+.actions button.primary:hover { background: #333336; }
+.actions button.primary kbd { background: rgba(255, 255, 255, 0.16); box-shadow: none; color: rgba(255, 255, 255, 0.75); }
+.actions .codebtn { background: rgba(232, 74, 39, 0.1); color: var(--accent); border: 0; }
+.actions .codebtn kbd { background: rgba(232, 74, 39, 0.14); color: var(--accent); box-shadow: none; }
+.actions .codebtn:hover { background: rgba(232, 74, 39, 0.16); }
+body.code-open .actions .codebtn { background: var(--accent); color: #fff; }
+body.code-open .actions .codebtn kbd { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.actions .reset { color: var(--muted); }
+.actions.compact button, .actions.compact .act input { height: 32px; padding: 0 10px; font-size: 13px; }
+.actions.compact .reset { border: 0; }
+.act input { width: 96px; background: rgba(0, 0, 0, 0.05); box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.1); }
+.act input:focus { box-shadow: 0 0 0 3px rgba(232, 74, 39, 0.3), inset 0 0 0 1px var(--accent); }
+body.busy .actions button { opacity: 0.45; }
+/* Start / Final: big pill buttons, no toolbar */
+body.hero-mode .actions { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; gap: 10px; }
+body.hero-mode .actions button { height: 46px; padding: 0 24px; border-radius: 999px; font: 500 16px var(--sys);
+  background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--glass-edge); }
+body.hero-mode .actions button.primary { background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(232, 74, 39, 0.3); }
+body.hero-mode .actions button.primary:hover { background: #d63f1d; }
+
+/* ------------------------------------------------ navigation (bottom-right) */
+#nav { padding: 4px; gap: 2px; border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--glass-edge); }
+#nav button { height: 34px; min-width: 34px; font: 500 13.5px var(--sys); display: flex; align-items: center; justify-content: center; }
+#nav button svg { width: 9px; height: 15px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#nav button:hover { background: rgba(0, 0, 0, 0.06); }
+#count { letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--muted); }
+#jump {
+  border: 0; border-radius: 12px; padding: 5px; width: 230px; bottom: 82px;
+  background: rgba(246, 246, 248, 0.82); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 18px 50px rgba(0, 0, 0, 0.18);
+}
+#jump button { font: 400 13.5px var(--sys); padding: 5px 9px; border-radius: 6px; }
+#jump button .n { font: 400 12px var(--sys); font-variant-numeric: tabular-nums; }
+#jump button:hover { background: var(--accent); color: #fff; }
+#jump button:hover .n { color: rgba(255, 255, 255, 0.75); }
+#jump button.active { color: var(--accent); font-weight: 600; }
+
+/* page dots on the right edge */
+#dots { gap: 4px; right: 24px; }
+#dots button { width: 22px; height: 12px; justify-content: center; }
+#dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(0, 0, 0, 0.18); transition: height 0.35s var(--out), background 0.2s; }
+#dots button:hover i { width: 6px; background: rgba(0, 0, 0, 0.45); }
+#dots button.active i { width: 6px; height: 18px; border-radius: 3px; background: var(--accent); }
+#dots span {
+  right: 30px; font: 500 12.5px var(--sys); border: 0; padding: 5px 10px;
+  background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--glass-edge);
+}
+
+#progress { height: 2px; background: transparent; }
+
+/* ------------------------------------------------ details: a floating sheet */
+#dhint {
+  display: flex; align-items: center; gap: 8px; font: 500 13.5px var(--sys); letter-spacing: -0.01em; opacity: 1;
+  border: 0; padding: 6px 7px 6px 11px; background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--glass-edge);
+}
+#dhint svg { width: 16px; height: 16px; }
+#dhint:hover { background: rgba(255, 255, 255, 0.85); }
+#details {
+  top: 12px; right: 12px; bottom: 12px; width: min(430px, 34vw); border: 0; border-radius: 22px; overflow: hidden;
+  background: rgba(246, 246, 248, 0.86); -webkit-backdrop-filter: saturate(180%) blur(30px); backdrop-filter: saturate(180%) blur(30px);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 30px 80px rgba(0, 0, 0, 0.2);
+  transform: translateX(calc(100% + 30px));
+}
+#details .close { top: 18px; right: 18px; width: 30px; height: 30px; font: 400 19px/30px var(--sys); background: rgba(0, 0, 0, 0.06); color: var(--muted); z-index: 2; }
+#details .close:hover { background: rgba(0, 0, 0, 0.1); }
+.d-inner { padding: 30px 24px 30px; }
+.d-inner .idx { font: 600 13.5px var(--sys); letter-spacing: -0.01em; text-transform: none; color: var(--accent); margin-bottom: 6px; }
+.d-inner h2 { font: 700 28px/1.12 var(--sys); letter-spacing: -0.03em; }
+.d-inner .lead { font: 400 15.5px/1.5 var(--sys); letter-spacing: -0.01em; }
+/* bullets as an inset grouped list */
+.d-inner ul { gap: 0; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06); }
+.d-inner li { padding: 11px 14px 11px 34px; font: 400 14.5px/1.45 var(--sys); color: var(--ink); }
+.d-inner li + li { box-shadow: inset 34px 0.5px 0 #fff, inset 0 0.5px 0 rgba(0, 0, 0, 0.12); }
+.d-inner li::before { left: 15px; top: 17px; width: 7px; height: 7px; background: var(--accent); }
+.d-inner .note { border: 0; padding: 12px 14px; border-radius: 12px; background: rgba(232, 74, 39, 0.08); color: var(--ink); font: 400 13.5px/1.5 var(--sys); }
+.code { font: 400 12.5px/1.6 var(--mono); border: 0; border-radius: 12px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06); }
+.chips span { font: 500 13px var(--sys); border: 0; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08); }
+.gm-card { border: 0; border-radius: 14px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06); }
+.gm-card p { font-family: var(--sys); }
+.d-inner .d-h, .gm-h { font-family: var(--sys) !important; letter-spacing: 0.02em !important; }
+
+/* ------------------------------------------------ code card: an editor window */
+#code {
+  padding: 0 0 18px; border-radius: 14px; background: #1e1f23;
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.5), 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+#code .cc-h {
+  position: sticky; top: 0; z-index: 1; height: 40px; margin: 0 0 14px; padding: 0 14px; gap: 0;
+  background: #2a2b30; border-bottom: 1px solid #111214; font: 600 13px var(--sys); color: #a1a1a8;
+}
+#code .cc-t { flex: 1; justify-content: center; text-align: center; margin-right: 52px; }
+#code .dots { gap: 8px; }
+#code .dots i { width: 12px; height: 12px; background: #ff5f57; }
+#code .dots i:nth-child(2) { background: #febc2e; }
+#code .dots i:nth-child(3) { background: #28c840; }
+#code pre { padding: 0 20px; }
+
+/* ------------------------------------------------ toast, loader, big number */
+#toast {
+  font: 500 14px var(--sys); padding: 11px 18px; background: rgba(30, 30, 32, 0.78); color: #fff;
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.ld-k { font: 600 14px var(--sys); letter-spacing: -0.01em; text-transform: none; color: var(--accent); }
+.ld-t { font: 700 44px var(--sys); letter-spacing: -0.04em; }
+#mark { font-family: var(--sys); font-weight: 700; letter-spacing: -0.07em; }
+
+/* ------------------------------------------------ labels in the 3D scene */
+.lbl { font-family: var(--sys); }
+.lbl.sm, .lbl.idx, .lbl.tiny { font: 500 12.5px var(--sys); color: var(--muted); }
+.lbl.tag, .lbl.name, .lbl.val {
+  font: 500 12.5px var(--sys); letter-spacing: -0.005em; border: 0; padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.85); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.lbl.callout { font: 600 12.5px var(--sys); padding: 5px 11px; box-shadow: 0 4px 12px rgba(232, 74, 39, 0.3); }
+.lbl.alert { font: 600 12px/1.35 var(--sys); border-radius: 12px; }
+.lbl.cat { font: 600 12px var(--sys); border-radius: 7px; }
+.lbl.drawer, .lbl.tok, .lbl.ch { font-family: var(--sys); }
+.lbl.big { font: 600 17px var(--sys); border: 0; background: rgba(255, 255, 255, 0.88); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 6px 18px rgba(0, 0, 0, 0.08); }
+.lbl.big span { font: 600 12.5px var(--sys); }
+.lbl.big:hover { background: var(--ink); color: #fff; }
+
+/* things on the screens that react to a click */
+.c3 [data-act], .c3 [data-tap], .c3 [data-go] { transition: filter 0.15s, transform 0.15s; }
+.c3 [data-act]:hover, .c3 [data-tap]:hover, .c3 [data-go]:hover { filter: brightness(0.94); }
+.c3 [data-go] { pointer-events: auto; cursor: pointer; }
+
+/* ------------------------------------------------ the deck follows its own rules
+   Contrast (station 09): every text colour reaches at least 4.5 : 1 (WCAG AA).
+   Fitts (station 01): every target is at least 44 px. Colour is never the only signal. */
+:root {
+  --accent: #c63d1e;        /* white on it 5.1 : 1, on the background 4.6 : 1 (was 3.9 and 3.4) */
+  --muted: #636366;         /* 5.3 : 1 (was 4.49) */
+  --ios-2: rgba(60, 60, 67, 0.8);
+  --sky: #1a66c7;
+  --green: #1f7a3d;
+  --red: #c4301f;
+}
+/* station dots: a small dot to look at, a 44 x 44 px area to hit */
+#dots { gap: 0; right: 14px; }
+#dots button { width: 44px; height: 44px; }
+#dots span { right: 44px; }
+/* Hick: demo buttons and tools are two groups, with a divider between them */
+.actions .codebtn { position: relative; margin-left: 9px; }
+.actions .codebtn::before { content: ''; position: absolute; left: -7px; top: 7px; bottom: 7px; width: 1px; background: rgba(0, 0, 0, 0.14); }
+/* every control of the overlay is at least 44 px tall */
+.actions button, .actions .codebtn, .actions input { min-height: 44px; }
+#nav button { min-width: 44px; height: 44px; }
+#dhint { min-height: 44px; }

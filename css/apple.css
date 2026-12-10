@@ -1,0 +1,205 @@
+/* Apple-style screens placed in the 3D studio (HTML in CSS3DRenderer).
+   Same design as the rest: paper background, ink text, one accent (#E84A27). */
+#screens { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+#labels { z-index: 3; }
+
+:root {
+  --sys: -apple-system, 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --ios-bg: #f2f2f7;
+  --ios-sep: rgba(60, 60, 67, 0.18);
+  --ios-2: rgba(60, 60, 67, 0.62);
+  --ios-3: rgba(60, 60, 67, 0.32);
+  --green: #2e9e4f;
+  --red: #d93a2b;
+  --blue: #3e566e;
+  --sky: #2f7de1;
+}
+
+.c3 { backface-visibility: hidden; -webkit-backface-visibility: hidden; position: relative; pointer-events: none; font-family: var(--sys); color: #111; -webkit-font-smoothing: antialiased; }
+.c3 > * { width: 100%; height: 100%; }
+.c3 [data-act], .c3 [data-tap], .c3 .tap { pointer-events: auto; cursor: pointer; }
+.c3 .hidden { opacity: 0 !important; pointer-events: none !important; }
+.c3 .fade { transition: opacity 0.35s ease; }
+.c3 .pressed { transform: scale(0.93) !important; filter: brightness(0.92); }
+.c3 button { font: inherit; }
+
+/* ------------------------------------------------ iPhone */
+.ios {
+  position: relative; width: 100%; height: 100%; border-radius: 50px; padding: 11px; background: #121214;
+  box-shadow: inset 0 0 0 1.5px #55575c, inset 0 0 0 3px #1b1c1f;
+}
+.ios .scr { position: relative; width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: #fff; }
+.ios .island { position: absolute; top: 22px; left: 50%; width: 92px; height: 27px; margin-left: -46px; border-radius: 20px; background: #000; z-index: 20; }
+.sb { position: absolute; z-index: 15; top: 0; left: 0; right: 0; height: 50px; display: flex; justify-content: space-between; align-items: center; padding: 6px 30px 0 34px; font: 600 15px var(--sys); letter-spacing: -0.01em; color: #111; }
+.sb-r { display: flex; align-items: center; gap: 5px; }
+.sb svg { height: 11px; width: auto; fill: currentColor; }
+.sb svg:last-child { height: 12px; }
+.app { position: absolute; inset: 0; padding-top: 50px; overflow: hidden; }
+.home-ind { position: absolute; z-index: 15; bottom: 8px; left: 50%; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: #111; opacity: 0.85; }
+.ios.dark .scr, .ipados.dark .scr { background: #000; }
+.ios.dark .sb, .ipados.dark .sb { color: #fff; }
+.ios.dark .home-ind, .ipados.dark .home-ind { background: #fff; }
+
+/* ------------------------------------------------ iPad */
+.ipados { position: relative; width: 100%; height: 100%; border-radius: 30px; padding: 13px; background: #121214; box-shadow: inset 0 0 0 2px #9fa3aa; }
+.ipados .scr { position: relative; width: 100%; height: 100%; border-radius: 18px; overflow: hidden; background: #fff; }
+.ipados .sb { height: 30px; padding: 4px 22px 0; font-size: 12px; }
+.ipados .sb svg { height: 9px; }
+.ipados .app { padding-top: 30px; }
+.ipados .home-ind { width: 150px; margin-left: -75px; height: 4px; bottom: 6px; }
+
+/* ------------------------------------------------ Studio Display + macOS */
+.mac { position: relative; width: 100%; height: 100%; border-radius: 16px; padding: 14px; background: #0b0b0c; box-shadow: inset 0 0 0 1.5px #b9bcc2; }
+.mac .scr {
+  position: relative; width: 100%; height: 100%; border-radius: 3px; overflow: hidden;
+  background: radial-gradient(120% 90% at 20% 10%, #fbf6ee 0%, #f3ddd0 38%, #dfe3ec 75%, #cfd6e2 100%);
+}
+.mb {
+  position: absolute; z-index: 10; top: 0; left: 0; right: 0; height: 24px; display: flex; justify-content: space-between; align-items: center;
+  padding: 0 14px; font: 500 12px var(--sys); color: #1d1d1f; background: rgba(255, 255, 255, 0.55); box-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.08);
+}
+.mb-l, .mb-r { display: flex; align-items: center; gap: 16px; }
+.mb-l b { font-weight: 700; }
+.mb-r svg { height: 11px; fill: #1d1d1f; }
+.mb-logo { width: 12px; height: 12px; border-radius: 4px; background: #1d1d1f; display: inline-block; }
+.desk { position: absolute; inset: 24px 0 0 0; }
+
+.mw {
+  position: absolute; background: #fff; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 22px 60px rgba(30, 25, 20, 0.28), 0 4px 12px rgba(30, 25, 20, 0.12);
+  display: flex; flex-direction: column;
+}
+.mw-bar { flex: none; height: 38px; display: flex; align-items: center; gap: 14px; padding: 0 14px; background: #f6f5f3; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.mw-bar.safari { height: 46px; }
+.tl { display: flex; gap: 8px; }
+.tl i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.15); }
+.tl i:nth-child(2) { background: #febc2e; }
+.tl i:nth-child(3) { background: #28c840; }
+.mw-t { flex: 1; text-align: center; font: 600 13px var(--sys); color: #4a4a4f; margin-right: 50px; }
+.nav-ar { font: 400 20px var(--sys); color: #a3a3a8; letter-spacing: 6px; }
+.addr {
+  flex: 1; max-width: 46%; margin: 0 auto; height: 30px; border-radius: 9px; background: #e9e8e6; display: flex; align-items: center; justify-content: center; gap: 6px;
+  font: 500 13px var(--sys); color: #2c2c30;
+}
+.lock { width: 8px; height: 10px; border-radius: 2px; background: #8e8e93; position: relative; top: 1px; }
+.mw-sp { width: 60px; }
+.mw-body { flex: 1; position: relative; overflow: hidden; }
+
+/* ------------------------------------------------ floating widgets */
+.wdg {
+  width: 100%; height: 100%; border-radius: 24px; background: rgba(255, 255, 255, 0.96); padding: 18px 20px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 18px 40px rgba(30, 25, 20, 0.14);
+  font: 500 14px/1.35 var(--sys); color: #1d1d1f;
+}
+.wdg .w-k { font: 600 11px var(--sys); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ios-2); margin-bottom: 8px; }
+.wdg .w-big { font: 700 34px/1 var(--sys); letter-spacing: -0.03em; }
+.wdg .w-big small { font-size: 15px; font-weight: 600; color: var(--ios-2); margin-left: 4px; letter-spacing: 0; }
+.wdg.dark { background: rgba(28, 28, 30, 0.95); color: #fff; }
+.wdg.dark .w-k { color: rgba(235, 235, 245, 0.6); }
+
+/* ------------------------------------------------ pointer, finger, rings */
+.ptr { position: absolute; z-index: 30; width: 22px; height: 30px; margin: -2px 0 0 -2px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3)); transition: opacity 0.2s; }
+.touch {
+  position: absolute; z-index: 30; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%;
+  background: rgba(30, 30, 35, 0.28); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 4px 10px rgba(0, 0, 0, 0.2); transition: opacity 0.2s, transform 0.12s;
+}
+.touch.down { transform: scale(0.8); background: rgba(30, 30, 35, 0.4); }
+.tap-ring {
+  position: absolute; z-index: 29; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 3px solid var(--accent);
+  animation: ring 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; pointer-events: none;
+}
+@keyframes ring { to { transform: scale(7); opacity: 0; } }
+.eye {
+  position: absolute; z-index: 28; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+  border: 3px solid var(--accent); background: rgba(232, 74, 39, 0.16); box-shadow: 0 0 0 6px rgba(232, 74, 39, 0.12);
+  transition: opacity 0.25s;
+}
+
+/* ------------------------------------------------ iOS pieces used everywhere */
+.nav-l { padding: 6px 20px 10px; font: 700 30px/1.1 var(--sys); letter-spacing: -0.02em; }
+.nav-s { padding: 0 20px 10px; font: 500 14px var(--sys); color: var(--ios-2); }
+.btn-ios {
+  display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 14px; background: var(--accent); color: #fff;
+  font: 600 17px var(--sys); transition: transform 0.15s, background 0.3s, opacity 0.3s;
+}
+.btn-ios.gray { background: #e9e9ee; color: #111; }
+.btn-ios.plain { background: none; color: var(--accent); }
+.sheet {
+  position: absolute; z-index: 12; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 26px 26px 0 0; padding: 12px 20px 34px;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.18); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+}
+.sheet::before { content: ''; display: block; width: 38px; height: 5px; border-radius: 3px; background: #d1d1d6; margin: 0 auto 14px; }
+.sheet.down { transform: translateY(105%); }
+.dim { position: absolute; inset: 0; z-index: 11; background: rgba(0, 0, 0, 0.32); transition: opacity 0.35s; }
+.alert {
+  position: absolute; z-index: 14; left: 50%; top: 50%; width: 270px; transform: translate(-50%, -50%); border-radius: 16px; overflow: hidden;
+  background: rgba(246, 246, 248, 0.97); text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); transition: opacity 0.3s, transform 0.3s;
+}
+.alert .a-t { padding: 18px 16px 4px; font: 600 17px/1.25 var(--sys); }
+.alert .a-m { padding: 0 16px 16px; font: 400 13px/1.35 var(--sys); color: #333; }
+.alert .a-b { display: flex; border-top: 0.5px solid var(--ios-sep); }
+.alert .a-b span { flex: 1; padding: 12px 6px; font: 400 17px var(--sys); color: var(--sky); }
+.alert .a-b span + span { border-left: 0.5px solid var(--ios-sep); }
+.alert .a-b span.strong { font-weight: 600; }
+.alert .a-b span.red { color: var(--red); }
+.alert.hidden { transform: translate(-50%, -50%) scale(1.08); }
+.banner {
+  position: absolute; z-index: 16; left: 10px; right: 10px; top: 54px; display: flex; gap: 10px; align-items: center; padding: 11px 13px; border-radius: 20px;
+  background: rgba(245, 245, 247, 0.97); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); font: 400 13px/1.3 var(--sys); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+}
+.banner.up { transform: translateY(-140%); opacity: 0; }
+.banner .b-ic { width: 36px; height: 36px; border-radius: 9px; flex: none; }
+.banner b { display: block; font-weight: 600; }
+.badge-r {
+  position: absolute; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #ff3b30; color: #fff;
+  font: 600 12px/20px var(--sys); text-align: center; box-shadow: 0 0 0 2px #fff; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.badge-r.zero { transform: scale(0); }
+.seg { display: flex; margin: 0 20px 12px; padding: 2px; border-radius: 9px; background: #e9e9ee; font: 600 13px var(--sys); }
+.seg span { flex: 1; text-align: center; padding: 6px 0; border-radius: 7px; color: #555; }
+.seg span.on { background: #fff; color: #111; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.sk { background: linear-gradient(90deg, #ececf0 0%, #f6f6f8 40%, #ececf0 80%); background-size: 300% 100%; animation: sk 1.2s linear infinite; border-radius: 8px; }
+@keyframes sk { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+.spin { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #e3e3e8; border-top-color: #8e8e93; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* topic app icons (Start dock, Final home screen) */
+.ico { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.1); }
+.ico svg { width: 60%; height: 60%; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ico.light svg { stroke: #1d1d1f; }
+
+/* ------------------------------------------------ "Știai că?" notification (2D, top right) */
+#note {
+  position: fixed; z-index: 7; top: 84px; right: 48px; width: 340px; padding: 12px 16px 14px; border-radius: 18px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 14px 40px rgba(20, 21, 24, 0.16);
+  transform: translateX(calc(100% + 60px)); transition: transform 0.55s var(--out);
+}
+#note.show { transform: none; }
+.nt-h { display: flex; align-items: center; gap: 8px; font: 600 12.5px var(--sys); color: #3a3a3f; margin-bottom: 5px; }
+.nt-h i { width: 18px; height: 18px; border-radius: 5px; background: var(--accent); position: relative; }
+.nt-h i::after { content: '?'; position: absolute; inset: 0; text-align: center; font: 700 12px/18px var(--sys); color: #fff; }
+.nt-h em { margin-left: auto; font: 400 12px var(--sys); color: #8a8a90; font-style: normal; }
+.nt-b { font: 500 14.5px/1.4 var(--sys); color: #1d1d1f; }
+.nt-b i { font-style: italic; }
+body.details-open #note, body.code-open #note, body.clean #note, body.overview #note { transform: translateX(calc(100% + 60px)); }
+
+/* ------------------------------------------------ plain explanation in the details drawer */
+.gm { margin-top: 26px; display: grid; gap: 12px; }
+.gm-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.gm-card p { font: 400 14px/1.55 var(--body); color: var(--ink-2); }
+.gm-card p + p { margin-top: 8px; }
+.gm-h { font: 600 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.gm-card.q { background: var(--bg); }
+
+/* game HUD labels (station 11) in glass pills */
+.lbl.hud { background: rgba(255, 255, 255, 0.82) !important; color: #1d1d1f !important; border-radius: 14px !important; border: 0 !important;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(0, 0, 0, 0.14) !important; font-family: var(--sys) !important; }
+.mac.nomb .desk { top: 0; }
+
+/* narrow phones: a smaller island and a tighter status bar, so the time and battery stay visible */
+.ios.narrow .island { top: 18px; width: 70px; height: 22px; margin-left: -35px; }
+.ios.narrow .sb { padding: 4px 16px 0 22px; font-size: 13px; }
+.ios.narrow .sb svg { height: 9px; }
+.ios.narrow .sb svg:last-child { height: 10px; }
+.ios.narrow .sb svg:first-child { display: none; }

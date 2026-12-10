@@ -1,0 +1,528 @@
+/* One theme per station (body[data-theme], set in main.js). The devices stay Apple everywhere;
+   the page around them changes: backdrop, colours, type, buttons. Loaded last.
+   Every text colour keeps at least 4.5 : 1 on its background; every control stays 44 px. */
+
+/* no keyboard legends on screen: the shortcuts still work, they are just not written out */
+#demo kbd, #dhint kbd { display: none; }
+
+/* backdrops: one layer per theme, cross-fading while the camera flies */
+#backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+#backdrop i { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s var(--out); }
+body:not([data-theme]) #backdrop .bd-base, body[data-theme="base"] #backdrop .bd-base,
+body[data-theme="acril"] #backdrop .bd-acril, body[data-theme="bauhaus"] #backdrop .bd-bauhaus,
+body[data-theme="zen"] #backdrop .bd-zen, body[data-theme="origami"] #backdrop .bd-origami,
+body[data-theme="neon"] #backdrop .bd-neon, body[data-theme="tehno"] #backdrop .bd-tehno, body[data-theme="galerie"] #backdrop .bd-galerie, body[data-theme="space"] #backdrop .bd-space, body[data-theme="lut"] #backdrop .bd-lut, body[data-theme="comic"] #backdrop .bd-comic, body[data-theme="scifi"] #backdrop .bd-scifi, body[data-theme="arena"] #backdrop .bd-arena, body[data-theme="epoci"] #backdrop .bd-epoci { opacity: 1; }
+.bd-base { background: radial-gradient(120% 90% at 58% 28%, #f7f5f0 0%, #f1eee7 45%, #e6e2d8 100%); }
+.bd-acril {
+  background:
+    radial-gradient(38% 32% at 82% 18%, rgba(168, 85, 247, 0.12), transparent 70%),
+    radial-gradient(34% 30% at 12% 85%, rgba(56, 189, 248, 0.12), transparent 70%),
+    radial-gradient(120% 90% at 60% 30%, #ffffff 0%, #f4f6fb 50%, #e8ebf4 100%);
+}
+.bd-zen { background: radial-gradient(90% 70% at 30% 10%, rgba(255, 226, 170, 0.55), transparent 60%), radial-gradient(120% 90% at 60% 30%, #f3ede1 0%, #e9e2d4 55%, #d9d0bf 100%); }
+.bd-origami {
+  background:
+    linear-gradient(115deg, transparent 0 48%, rgba(255, 255, 255, 0.45) 48% 62%, transparent 62%),
+    linear-gradient(200deg, transparent 0 55%, rgba(220, 210, 195, 0.25) 55%),
+    radial-gradient(120% 90% at 60% 30%, #faf7f1 0%, #f1ece3 55%, #e5ddd0 100%);
+}
+.bd-neon {
+  background:
+    radial-gradient(40% 35% at 55% 35%, rgba(255, 61, 213, 0.16), transparent 70%),
+    radial-gradient(30% 30% at 85% 40%, rgba(61, 232, 255, 0.12), transparent 70%),
+    radial-gradient(120% 90% at 55% 30%, #171a33 0%, #0e1020 55%, #07080f 100%);
+}
+.bd-epoci {
+  background:
+    linear-gradient(90deg, rgba(107, 143, 184, 0.10), rgba(47, 181, 232, 0.08) 35%, rgba(91, 63, 214, 0.07) 65%, rgba(255, 122, 89, 0.10)),
+    radial-gradient(120% 90% at 60% 30%, #f8f6f2 0%, #eeebe5 55%, #e2ddd4 100%);
+}
+.bd-arena {
+  background:
+    radial-gradient(18% 9% at 22% 22%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(14% 7% at 30% 19%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(20% 8% at 78% 14%, rgba(255, 255, 255, 0.8), transparent 70%),
+    linear-gradient(180deg, #5fb4f5 0%, #9ad2fb 45%, #d4ecfd 75%, #eef7ff 100%);
+}
+.bd-scifi {
+  background:
+    radial-gradient(35% 30% at 60% 40%, rgba(56, 189, 248, 0.12), transparent 70%),
+    radial-gradient(25% 25% at 80% 55%, rgba(16, 185, 129, 0.1), transparent 70%),
+    radial-gradient(120% 90% at 55% 30%, #18202b 0%, #0f141b 55%, #080b0f 100%);
+}
+.bd-tehno {
+  background:
+    repeating-linear-gradient(0deg, rgba(40, 40, 38, 0.05) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, rgba(40, 40, 38, 0.05) 0 1px, transparent 1px 48px),
+    radial-gradient(120% 90% at 60% 30%, #e9e7e2 0%, #dcdad5 55%, #c9c6c0 100%);
+}
+.bd-galerie { background: radial-gradient(70% 60% at 40% 0%, rgba(255, 228, 180, 0.45), transparent 70%), radial-gradient(120% 90% at 60% 30%, #f3eee5 0%, #ebe5da 55%, #d9d1c3 100%); }
+.bd-space {
+  background:
+    repeating-radial-gradient(circle at 78% 34%, rgba(232, 89, 12, 0.07) 0 2px, transparent 2px 46px),
+    radial-gradient(26% 34% at 78% 34%, rgba(255, 170, 90, 0.28), transparent 70%),
+    radial-gradient(120% 90% at 60% 30%, #fbf7f0 0%, #f2ece2 55%, #e4dbcc 100%);
+}
+.bd-lut { background: radial-gradient(60% 50% at 70% 20%, rgba(217, 163, 91, 0.25), transparent 70%), radial-gradient(120% 90% at 60% 30%, #f6ede2 0%, #eee2d3 55%, #e0cfba 100%); }
+.bd-comic {
+  background:
+    radial-gradient(circle, rgba(242, 92, 138, 0.16) 2.2px, transparent 2.6px) 0 0 / 18px 18px,
+    radial-gradient(70% 60% at 75% 30%, rgba(76, 201, 240, 0.25), transparent 70%),
+    #fff6db;
+}
+.bd-bauhaus { background: radial-gradient(110% 90% at 60% 30%, #f2f3f5 0%, #e6e8ec 55%, #d8dbe1 100%); }
+
+/* ================================================================ Acril dicroic și metal lichid */
+body[data-theme="acril"] {
+  --accent: #7c3aed;          /* white on it 5.7 : 1, on the backdrop 5.2 : 1 */
+  --ink: #1c1838;
+  --ink-2: #1c1838;
+  --muted: #4f4b6b;           /* 7.9 : 1 */
+}
+body[data-theme="acril"] #slide h1 { font-family: 'Plus Jakarta Sans', var(--sys); font-weight: 800; }
+body[data-theme="acril"] #slide .idx { font-family: 'Plus Jakarta Sans', var(--sys); font-weight: 700; letter-spacing: 0.02em; }
+body[data-theme="acril"] #slide h1 .grad {
+  background: linear-gradient(90deg, #6d28d9 0%, #9333ea 50%, #2563eb 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+body[data-theme="acril"] .actions button.primary,
+body[data-theme="acril"].hero-mode .actions button.primary {
+  background: linear-gradient(90deg, #6d28d9, #7c3aed 55%, #9333ea); color: #fff; box-shadow: 0 8px 22px rgba(124, 58, 237, 0.35);
+}
+body[data-theme="acril"].hero-mode .actions button.primary:hover { filter: brightness(1.08); }
+body[data-theme="acril"] #progress i { background: linear-gradient(90deg, #7c3aed, #38bdf8); }
+body[data-theme="acril"] #nav, body[data-theme="acril"] .actions, body[data-theme="acril"] #dhint {
+  background: rgba(255, 255, 255, 0.62); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 12px 34px rgba(76, 60, 140, 0.14);
+}
+body[data-theme="acril"] #mark { color: rgba(124, 58, 237, 0.1); }
+
+/* ================================================================ Atelier Bauhaus cinetic */
+body[data-theme="bauhaus"] {
+  --accent: #c1121f;          /* white on it 6.0 : 1, on the backdrop 4.9 : 1 */
+  --ink: #0b2a3c;
+  --ink-2: #0b2a3c;
+  --muted: #3f4a57;           /* 7.6 : 1 */
+  --bh-yellow: #f2b705;
+}
+body[data-theme="bauhaus"] #slide .idx { font: 700 15px 'Space Grotesk', var(--sys); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+body[data-theme="bauhaus"] #slide h1 { font-family: 'Space Grotesk', var(--sys); font-weight: 700; letter-spacing: -0.03em; color: var(--accent); }
+body[data-theme="bauhaus"] #slide p { color: var(--muted); }
+body[data-theme="bauhaus"] #slide .hook { border-radius: 4px; background: #fff; box-shadow: inset 4px 0 0 var(--bh-yellow), 0 0 0 1px rgba(11, 42, 60, 0.12); }
+body[data-theme="bauhaus"] #slide .hook i { border-radius: 0; background: var(--accent); }
+body[data-theme="bauhaus"] .actions,
+body[data-theme="bauhaus"] #nav,
+body[data-theme="bauhaus"] #dhint { border-radius: 6px; background: rgba(255, 255, 255, 0.78); box-shadow: 0 0 0 1px rgba(11, 42, 60, 0.14); }
+body[data-theme="bauhaus"] .actions button, body[data-theme="bauhaus"] #nav button { border-radius: 4px; font-family: 'Space Grotesk', var(--sys); font-weight: 600; }
+body[data-theme="bauhaus"] .actions button.primary { background: var(--ink); color: #fff; }
+body[data-theme="bauhaus"] .actions button.primary:hover { background: #12405b; }
+body[data-theme="bauhaus"] .actions .codebtn { background: var(--bh-yellow); color: var(--ink); }
+body[data-theme="bauhaus"] .actions .codebtn:hover { background: #ffc61a; }
+body[data-theme="bauhaus"].code-open .actions .codebtn { background: var(--accent); color: #fff; }
+body[data-theme="bauhaus"] .act input { border-radius: 4px; }
+body[data-theme="bauhaus"] .feedback { font-family: 'Space Grotesk', var(--sys); }
+body[data-theme="bauhaus"] #dots button.active i { border-radius: 0; background: var(--accent); }
+body[data-theme="bauhaus"] #progress i { background: linear-gradient(90deg, var(--accent) 0 33%, var(--ink) 33% 66%, var(--bh-yellow) 66%); }
+body[data-theme="bauhaus"] #mark { color: rgba(11, 42, 60, 0.08); font-family: 'Space Grotesk', var(--sys); }
+
+/* ================================================================ Seră Zen */
+body[data-theme="zen"] {
+  --accent: #4a6b2e;          /* moss: white on it 6.1 : 1, on the backdrop 5.0 : 1 */
+  --ink: #1f2a1f;
+  --ink-2: #1f2a1f;
+  --muted: #4c5545;           /* 6.9 : 1 */
+}
+body[data-theme="zen"] #slide h1 { font-family: 'Plus Jakarta Sans', var(--sys); font-weight: 600; letter-spacing: -0.02em; }
+body[data-theme="zen"] #slide .idx { font-family: 'Plus Jakarta Sans', var(--sys); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12.5px; }
+body[data-theme="zen"] #slide .hook { background: rgba(250, 246, 238, 0.72); }
+body[data-theme="zen"] #slide .hook i { background: #c89666; }
+body[data-theme="zen"] .actions, body[data-theme="zen"] #nav, body[data-theme="zen"] #dhint {
+  background: rgba(250, 246, 238, 0.7); box-shadow: 0 0 0 1px rgba(200, 150, 102, 0.35), 0 12px 30px rgba(60, 50, 30, 0.12);
+}
+body[data-theme="zen"] .actions button.primary { background: var(--accent); }
+body[data-theme="zen"] .actions button.primary:hover { background: #3c5925; }
+body[data-theme="zen"] .actions .codebtn { background: rgba(200, 150, 102, 0.2); color: #6b4a26; }
+body[data-theme="zen"] .actions .codebtn:hover { background: rgba(200, 150, 102, 0.3); }
+body[data-theme="zen"].code-open .actions .codebtn { background: #6b4a26; color: #fff; }
+body[data-theme="zen"] #progress i { background: linear-gradient(90deg, #4a6b2e, #c89666); }
+body[data-theme="zen"] #mark { color: rgba(74, 107, 46, 0.09); }
+
+/* ================================================================ Origami */
+body[data-theme="origami"] {
+  --accent: #b94a2c;          /* coral paper: white on it 5.3 : 1, on the backdrop 4.7 : 1 */
+  --ink: #26324a;
+  --ink-2: #26324a;
+  --muted: #535c6e;           /* 6.1 : 1 */
+}
+body[data-theme="origami"] #slide h1 { font-family: 'Plus Jakarta Sans', var(--sys); font-weight: 700; letter-spacing: -0.025em; }
+body[data-theme="origami"] #slide .idx { font-family: 'Plus Jakarta Sans', var(--sys); font-weight: 600; }
+/* paper cards with a folded corner */
+body[data-theme="origami"] #slide .hook,
+body[data-theme="origami"] .actions,
+body[data-theme="origami"] #nav,
+body[data-theme="origami"] #dhint {
+  border-radius: 3px; background: #fdfbf7;
+  box-shadow: 0 1px 0 rgba(38, 50, 74, 0.08), 0 8px 18px -6px rgba(60, 50, 35, 0.22);
+}
+body[data-theme="origami"] .actions { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+body[data-theme="origami"] .actions button, body[data-theme="origami"] #nav button { border-radius: 2px; }
+body[data-theme="origami"] .actions button.primary { background: var(--ink); }
+body[data-theme="origami"] .actions button.primary:hover { background: #34415e; }
+body[data-theme="origami"] .actions .codebtn { background: #f2c4b0; color: #6e2a17; }
+body[data-theme="origami"] .actions .codebtn:hover { background: #eeb59c; }
+body[data-theme="origami"].code-open .actions .codebtn { background: var(--accent); color: #fff; }
+body[data-theme="origami"] #slide .hook i { border-radius: 0; width: 0; height: 0; background: none; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid var(--accent); }
+body[data-theme="origami"] #progress i { background: linear-gradient(90deg, #f2c4b0, #b9d3e6, #c9dfc4); }
+body[data-theme="origami"] #mark { color: rgba(38, 50, 74, 0.07); }
+
+/* Plus Jakarta Sans has a narrow space: open it up a little in the titles */
+body[data-theme="acril"] #slide, body[data-theme="zen"] #slide, body[data-theme="origami"] #slide { word-spacing: 0.08em; }
+
+/* ================================================================ Sticlă nocturnă și neon (dark) */
+body[data-theme="neon"] { --accent: #ff4fd8; }
+/* light text only on the overlay over the night scene; the details sheet keeps its own colours */
+body[data-theme="neon"] :is(#slide, #demo, #nav, #dots, #dhint, #count) {
+  --ink: #f1f2ff;           /* 15 : 1 on the night backdrop */
+  --ink-2: #f1f2ff;
+  --muted: #b3b8d9;         /* 8.9 : 1 */
+}
+body[data-theme="neon"] #slide h1 { font-family: 'Space Grotesk', var(--sys); font-weight: 700; letter-spacing: -0.03em; text-shadow: 0 0 24px rgba(255, 79, 216, 0.35); }
+body[data-theme="neon"] #slide .idx { font: 600 13px 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #ff7ce2; }
+body[data-theme="neon"] #slide .hook { background: rgba(22, 25, 48, 0.7); color: var(--ink); box-shadow: 0 0 0 1px rgba(255, 79, 216, 0.45), 0 0 18px rgba(255, 79, 216, 0.18); }
+body[data-theme="neon"] #slide .hook i { background: #3de8ff; box-shadow: 0 0 8px #3de8ff; }
+body[data-theme="neon"] .actions, body[data-theme="neon"] #nav, body[data-theme="neon"] #dhint {
+  background: rgba(18, 20, 40, 0.72); box-shadow: 0 0 0 1px rgba(139, 123, 255, 0.45), 0 0 26px rgba(139, 123, 255, 0.16);
+}
+body[data-theme="neon"] .actions button:hover, body[data-theme="neon"] #nav button:hover { background: rgba(255, 255, 255, 0.08); }
+body[data-theme="neon"] .actions button.primary { background: linear-gradient(90deg, #c026d3, #db2777); color: #fff; box-shadow: 0 0 16px rgba(255, 79, 216, 0.45); }
+body[data-theme="neon"] .actions .codebtn { background: rgba(61, 232, 255, 0.12); color: #7df0ff; }
+body[data-theme="neon"] .actions .codebtn:hover { background: rgba(61, 232, 255, 0.2); }
+body[data-theme="neon"] .actions .codebtn::before { background: rgba(255, 255, 255, 0.18); }
+body[data-theme="neon"].code-open .actions .codebtn { background: #0891b2; color: #fff; }
+body[data-theme="neon"] .act input { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
+body[data-theme="neon"] .feedback b { color: #ff7ce2; }
+body[data-theme="neon"] #dots i { background: rgba(255, 255, 255, 0.28); }
+body[data-theme="neon"] #dots button:hover i { background: rgba(255, 255, 255, 0.6); }
+body[data-theme="neon"] #dots button.active i { background: #ff4fd8; box-shadow: 0 0 8px #ff4fd8; }
+body[data-theme="neon"] #dhint { color: var(--ink); }
+body[data-theme="neon"] #progress i { background: linear-gradient(90deg, #ff4fd8, #8b7bff, #3de8ff); box-shadow: 0 0 10px #ff4fd8; }
+body[data-theme="neon"] #mark { color: rgba(255, 255, 255, 0.04); }
+
+/* ================================================================ Tehno-brutalist */
+body[data-theme="tehno"] {
+  --accent: #c2410c;          /* safety orange: white on it 5.2 : 1, on the backdrop 4.6 : 1 */
+  --ink: #111214;
+  --ink-2: #111214;
+  --muted: #45474c;           /* 8.0 : 1 */
+  --lime: #c6ff3d;
+}
+body[data-theme="tehno"] #slide .idx { font: 600 13px 'JetBrains Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+body[data-theme="tehno"] #slide .idx::before { content: ''; display: inline-block; width: 10px; height: 10px; background: var(--accent); margin-right: 10px; vertical-align: -1px; }
+body[data-theme="tehno"] #slide h1 { font-family: 'Space Grotesk', var(--sys); font-weight: 700; letter-spacing: -0.035em; text-transform: uppercase; }
+body[data-theme="tehno"] #slide .hook,
+body[data-theme="tehno"] .actions,
+body[data-theme="tehno"] #nav,
+body[data-theme="tehno"] #dhint {
+  border-radius: 0; background: #f1f0ec; box-shadow: 0 0 0 2px var(--ink), 4px 4px 0 2px var(--ink);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body[data-theme="tehno"] #slide .hook { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+body[data-theme="tehno"] #slide .hook i { border-radius: 0; background: var(--accent); }
+body[data-theme="tehno"] .actions button, body[data-theme="tehno"] #nav button { border-radius: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.02em; }
+body[data-theme="tehno"] .actions button.primary { background: var(--ink); color: var(--lime); }
+body[data-theme="tehno"] .actions button.primary:hover { background: #26282c; }
+body[data-theme="tehno"] .actions .codebtn { background: var(--accent); color: #fff; }
+body[data-theme="tehno"] .actions .codebtn:hover { background: #a3360a; }
+body[data-theme="tehno"] .actions .codebtn::before { background: var(--ink); }
+body[data-theme="tehno"].code-open .actions .codebtn { background: var(--ink); color: var(--lime); }
+body[data-theme="tehno"] .act input { border-radius: 0; }
+body[data-theme="tehno"] .feedback { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; }
+body[data-theme="tehno"] #dots button.active i { border-radius: 0; background: var(--ink); }
+body[data-theme="tehno"] #progress { height: 4px; }
+body[data-theme="tehno"] #progress i { background: repeating-linear-gradient(135deg, #f2c300 0 8px, #16171a 8px 16px); }
+body[data-theme="tehno"] #mark { color: rgba(17, 18, 20, 0.07); font-family: 'Space Grotesk', var(--sys); }
+
+/* ================================================================ Galerie: marmură și alamă */
+body[data-theme="galerie"] {
+  --accent: #7a5a16;          /* brass, darkened for text: 5.6 : 1 on the backdrop */
+  --ink: #1e1b17;
+  --ink-2: #1e1b17;
+  --muted: #5a5248;           /* 6.6 : 1 */
+  --velvet: #6e1423;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+body[data-theme="galerie"] #slide .idx { font: 600 12.5px var(--sys); letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+body[data-theme="galerie"] #slide h1 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; line-height: 1.08; }
+body[data-theme="galerie"] #slide p { font-family: var(--serif); font-style: italic; color: var(--muted); }
+/* museum label: cream card, thin brass rule */
+body[data-theme="galerie"] #slide .hook { border-radius: 2px; background: #fbf8f2; box-shadow: 0 0 0 1px rgba(122, 90, 22, 0.45), 0 6px 16px rgba(60, 45, 20, 0.08); }
+body[data-theme="galerie"] #slide .hook i { background: var(--velvet); }
+body[data-theme="galerie"] .actions,
+body[data-theme="galerie"] #nav,
+body[data-theme="galerie"] #dhint { border-radius: 4px; background: rgba(251, 248, 242, 0.85); box-shadow: 0 0 0 1px rgba(122, 90, 22, 0.4), 0 10px 26px rgba(60, 45, 20, 0.1); }
+body[data-theme="galerie"] .actions button, body[data-theme="galerie"] #nav button { border-radius: 3px; }
+body[data-theme="galerie"] .actions button.primary { background: var(--velvet); color: #fff; }
+body[data-theme="galerie"] .actions button.primary:hover { background: #561019; }
+body[data-theme="galerie"] .actions .codebtn { background: rgba(201, 164, 90, 0.22); color: #5e4510; }
+body[data-theme="galerie"] .actions .codebtn:hover { background: rgba(201, 164, 90, 0.34); }
+body[data-theme="galerie"].code-open .actions .codebtn { background: var(--accent); color: #fff; }
+body[data-theme="galerie"] .feedback b { color: var(--velvet); }
+body[data-theme="galerie"] #dots button.active i { background: var(--accent); }
+body[data-theme="galerie"] #progress i { background: linear-gradient(90deg, #a07b2c, #e0c27a, #a07b2c); }
+body[data-theme="galerie"] #mark { color: rgba(122, 90, 22, 0.08); font-family: var(--serif); font-weight: 400; }
+
+/* ================================================================ Consolă Space-Age */
+body[data-theme="space"] {
+  --accent: #c2410c;          /* tangerine, darkened for text: white on it 5.2 : 1 */
+  --ink: #2a2018;
+  --ink-2: #2a2018;
+  --muted: #5d5246;           /* 6.9 : 1 */
+  --teal: #0f766e;
+}
+body[data-theme="space"] #slide .idx { font: 700 12.5px 'Space Grotesk', var(--sys); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+body[data-theme="space"] #slide .idx::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 14px 0 0 var(--teal); margin-right: 26px; vertical-align: 0; }
+body[data-theme="space"] #slide h1 { font-family: 'Space Grotesk', var(--sys); font-weight: 700; letter-spacing: -0.02em; }
+body[data-theme="space"] #slide .hook,
+body[data-theme="space"] .actions,
+body[data-theme="space"] #nav,
+body[data-theme="space"] #dhint {
+  border-radius: 999px; background: #fbf8f3;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.06), 0 0 0 1.5px rgba(232, 89, 12, 0.5), 0 10px 24px rgba(90, 60, 30, 0.12);
+}
+body[data-theme="space"] .actions { padding: 5px 8px; }
+body[data-theme="space"] .actions button, body[data-theme="space"] #nav button { border-radius: 999px; font-family: 'Space Grotesk', var(--sys); font-weight: 600; }
+body[data-theme="space"] .actions button.primary { background: var(--accent); color: #fff; }
+body[data-theme="space"] .actions button.primary:hover { background: #a3360a; }
+body[data-theme="space"] .actions .codebtn { background: rgba(15, 118, 110, 0.12); color: var(--teal); }
+body[data-theme="space"] .actions .codebtn:hover { background: rgba(15, 118, 110, 0.2); }
+body[data-theme="space"].code-open .actions .codebtn { background: var(--teal); color: #fff; }
+body[data-theme="space"] #slide .hook i { background: var(--teal); }
+body[data-theme="space"] .feedback { font-family: 'Space Grotesk', var(--sys); }
+body[data-theme="space"] #dots button.active i { background: var(--accent); }
+body[data-theme="space"] #progress i { background: linear-gradient(90deg, #e8590c, #f59f00, #0f766e); }
+body[data-theme="space"] #mark { color: rgba(232, 89, 12, 0.08); font-family: 'Space Grotesk', var(--sys); }
+
+/* ================================================================ Lut editorial */
+body[data-theme="lut"] {
+  --accent: #9a3f22;          /* fired terracotta: white on it 7.0 : 1, on the backdrop 5.9 : 1 */
+  --ink: #3a2418;
+  --ink-2: #3a2418;
+  --muted: #6a5243;           /* 6.2 : 1 */
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+body[data-theme="lut"] #slide .idx { font: italic 400 16px var(--serif); letter-spacing: 0; text-transform: none; color: var(--accent); }
+body[data-theme="lut"] #slide h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 4.6vw, 70px); letter-spacing: -0.02em; line-height: 1.02; }
+body[data-theme="lut"] #slide p { font-family: var(--serif); font-size: clamp(17px, 1.35vw, 21px); }
+body[data-theme="lut"] #slide .hook,
+body[data-theme="lut"] .actions,
+body[data-theme="lut"] #nav,
+body[data-theme="lut"] #dhint {
+  border-radius: 22px; background: #f8f0e6; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(154, 63, 34, 0.18), 0 10px 26px rgba(90, 50, 25, 0.12);
+}
+body[data-theme="lut"] .actions button, body[data-theme="lut"] #nav button { border-radius: 16px; }
+body[data-theme="lut"] .actions button.primary { background: var(--accent); color: #fff; }
+body[data-theme="lut"] .actions button.primary:hover { background: #7f3219; }
+body[data-theme="lut"] .actions .codebtn { background: rgba(154, 165, 138, 0.25); color: #3f4a33; }
+body[data-theme="lut"] .actions .codebtn:hover { background: rgba(154, 165, 138, 0.38); }
+body[data-theme="lut"].code-open .actions .codebtn { background: #4d5a3f; color: #fff; }
+body[data-theme="lut"] #slide .hook i { background: #d9a35b; }
+body[data-theme="lut"] #dots button.active i { background: var(--accent); }
+body[data-theme="lut"] #progress i { background: linear-gradient(90deg, #c8714f, #d9a35b, #9aa58a); }
+body[data-theme="lut"] #mark { color: rgba(154, 63, 34, 0.08); font-family: var(--serif); font-weight: 400; }
+
+/* ================================================================ Bandă desenată pop-art */
+body[data-theme="comic"] {
+  --accent: #c1121f;          /* comic red: white on it 6.0 : 1, on the backdrop 5.5 : 1 */
+  --ink: #111111;
+  --ink-2: #111111;
+  --muted: #3b3b3b;           /* 10 : 1 */
+  --pop-y: #ffd23f;
+  --pop-c: #4cc9f0;
+}
+body[data-theme="comic"] #slide .idx { font: italic 800 14px 'Space Grotesk', var(--sys); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+body[data-theme="comic"] #slide h1 {
+  font-family: 'Space Grotesk', var(--sys); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em;
+  color: #fff; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; text-shadow: 4px 4px 0 var(--ink), 6px 6px 0 var(--pop-y);
+}
+body[data-theme="comic"] #slide p { color: var(--ink); font-weight: 500; }
+/* the question as a speech bubble */
+body[data-theme="comic"] #slide .hook {
+  position: relative; border-radius: 18px; background: #fff; color: var(--ink); font-weight: 700;
+  box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 3px var(--ink); margin-bottom: 22px;
+}
+body[data-theme="comic"] #slide .hook::after {
+  content: ''; position: absolute; left: 26px; bottom: -13px; width: 16px; height: 16px; background: #fff;
+  border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: skewY(40deg) rotate(45deg);
+}
+body[data-theme="comic"] #slide .hook i { background: var(--accent); }
+body[data-theme="comic"] .actions, body[data-theme="comic"] #nav, body[data-theme="comic"] #dhint {
+  border-radius: 6px; background: #fff; box-shadow: 0 0 0 3px var(--ink), 5px 5px 0 3px var(--ink);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body[data-theme="comic"] .actions button, body[data-theme="comic"] #nav button { border-radius: 4px; font-family: 'Space Grotesk', var(--sys); font-weight: 700; text-transform: uppercase; font-size: 13.5px; }
+body[data-theme="comic"] .actions button.primary { background: var(--pop-y); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+body[data-theme="comic"] .actions button.primary:hover { background: #ffdf6b; }
+body[data-theme="comic"] .actions .codebtn { background: var(--pop-c); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+body[data-theme="comic"] .actions .codebtn::before { background: var(--ink); }
+body[data-theme="comic"].code-open .actions .codebtn { background: var(--accent); color: #fff; }
+body[data-theme="comic"] .feedback { font-family: 'Space Grotesk', var(--sys); font-weight: 600; }
+body[data-theme="comic"] #dots button.active i { background: var(--accent); }
+body[data-theme="comic"] #progress { height: 5px; }
+body[data-theme="comic"] #progress i { background: var(--accent); box-shadow: 0 2px 0 var(--ink); }
+body[data-theme="comic"] #mark { color: rgba(17, 17, 17, 0.06); font-style: italic; font-family: 'Space Grotesk', var(--sys); }
+
+/* ------------------------------------------------ station 11: the shooter HUD over the game (arena look) */
+#gamehud {
+  --y: #ffd23f; --r: #ff4d5a; --g: #4ade80; --panel: rgba(16, 20, 34, 0.72);
+  position: fixed; z-index: 4; top: 92px; right: 84px; bottom: 100px; left: 37vw; pointer-events: none;
+  font-family: 'Space Grotesk', var(--sys); color: #fff; opacity: 0; transition: opacity 0.35s var(--out);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+#gamehud.on { opacity: 1; }
+body.overview #gamehud, body.clean #gamehud, body.code-open #gamehud, body.details-open #gamehud { opacity: 0; }
+#gamehud .gh-c { display: none; }
+/* compass + mission */
+#gamehud .gh-top { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#gamehud .gh-compass { position: relative; width: 340px; height: 32px; overflow: hidden; background: var(--panel); clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+#gamehud .gh-strip { position: absolute; top: 0; left: 0; display: flex; align-items: center; height: 100%; white-space: nowrap; }
+#gamehud .gh-strip span { width: 40px; text-align: center; font-weight: 700; font-size: 12px; color: #d8deea; }
+#gamehud .gh-strip span.big { font-size: 16px; color: var(--y); }
+#gamehud .gh-strip i { width: 40px; height: 9px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0 2px, transparent 2px 10px); }
+#gamehud .gh-mark { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; transform: translateX(-50%); border: 6px solid transparent; border-bottom-color: var(--y); }
+#gamehud .gh-obj { display: flex; align-items: center; gap: 8px; padding: 5px 14px; background: var(--panel); font-weight: 700; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; transform: skewX(-12deg); }
+#gamehud .gh-obj > * { transform: skewX(12deg); }
+#gamehud .gh-obj i { width: 9px; height: 9px; background: var(--g); transform: rotate(45deg); }
+#gamehud .gh-obj em { font-style: normal; color: var(--y); }
+/* minimap: rounded square */
+#gamehud .gh-map { position: absolute; left: 16px; top: 16px; width: 132px; height: 132px; border-radius: 14px; overflow: hidden; border: 3px solid rgba(255, 255, 255, 0.9); box-shadow: 0 6px 18px rgba(20, 30, 60, 0.3); }
+#gamehud .gh-map canvas { width: 100%; height: 100%; transform: scale(1.12); }
+#gamehud .gh-map span { position: absolute; left: 50%; top: 2px; transform: translateX(-50%); color: var(--y); font-weight: 800; font-size: 12px; }
+/* crosshair: small, white, outlined */
+#gamehud .gh-cross { --gap: 8px; position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+#gamehud .gh-cross i { position: absolute; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.75); transition: background 0.15s; }
+#gamehud .gh-cross .u, #gamehud .gh-cross .d { width: 3px; height: 12px; left: -1.5px; }
+#gamehud .gh-cross .l, #gamehud .gh-cross .r { width: 12px; height: 3px; top: -1.5px; }
+#gamehud .gh-cross .u { bottom: var(--gap); } #gamehud .gh-cross .d { top: var(--gap); }
+#gamehud .gh-cross .l { right: var(--gap); } #gamehud .gh-cross .r { left: var(--gap); }
+#gamehud .gh-cross b { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; background: var(--y); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.75); }
+/* health: a skewed panel with a big number and a bar */
+#gamehud .gh-hp { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: var(--panel); transform: skewX(-12deg); }
+#gamehud .gh-hp > * { transform: skewX(12deg); }
+#gamehud .gh-k { font-weight: 800; font-size: 12px; letter-spacing: 0.1em; color: var(--g); }
+#gamehud .gh-bar { display: flex; gap: 3px; }
+#gamehud .gh-bar i { width: 28px; height: 14px; background: rgba(255, 255, 255, 0.18); transition: background 0.25s; }
+#gamehud .gh-bar i.ok { background: var(--g); }
+#gamehud .gh-bar i.low { background: var(--r); animation: gh-blink 0.7s steps(2) infinite; }
+#gamehud .gh-v { font-weight: 800; font-style: italic; font-size: 28px; min-width: 52px; text-align: right; }
+#gamehud.low .gh-v { color: var(--r); }
+/* ammo */
+#gamehud .gh-ammo { position: absolute; right: 16px; bottom: 16px; display: flex; align-items: baseline; gap: 10px; padding: 6px 18px; background: var(--panel); transform: skewX(-12deg); }
+#gamehud .gh-ammo > * { transform: skewX(12deg); }
+#gamehud .gh-ammo svg { width: 74px; height: 24px; fill: #fff; align-self: center; }
+#gamehud .gh-mag { font-weight: 800; font-style: italic; font-size: 40px; line-height: 1; }
+#gamehud .gh-ammo span { font-weight: 700; font-size: 16px; color: #c4cbda; }
+/* taking a hit: red edges, a shake, the damage number */
+#gamehud .gh-dmg { position: absolute; inset: -92px -84px -100px -37vw; opacity: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(220, 20, 40, 0.45) 100%); }
+#gamehud.hit .gh-dmg { animation: gh-dmg 0.7s ease-out; }
+#gamehud.hit { animation: gh-shake 0.35s; }
+#gamehud.hit .gh-cross i { background: var(--r); }
+#gamehud .gh-float { position: absolute; left: 50%; top: 50%; transform: translate(24px, -40px); font-weight: 800; font-style: italic; font-size: 32px; color: var(--y); -webkit-text-stroke: 1px rgba(0, 0, 0, 0.6); opacity: 0; }
+#gamehud.float-in .gh-float { animation: gh-float 0.9s ease-out; }
+@keyframes gh-dmg { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes gh-shake { 20% { transform: translate(-6px, 3px); } 40% { transform: translate(5px, -4px); } 60% { transform: translate(-3px, 2px); } 80% { transform: translate(2px, -1px); } }
+@keyframes gh-float { 0% { opacity: 0; transform: translate(24px, -20px) scale(0.6); } 20% { opacity: 1; transform: translate(24px, -40px) scale(1.15); } 100% { opacity: 0; transform: translate(24px, -90px) scale(1); } }
+@keyframes gh-blink { 50% { opacity: 0.35; } }
+
+/* ================================================================ Arena de antrenament (station 11) */
+body[data-theme="arena"] { --accent: #e11d48; --ink: #141a2e; --ink-2: #141a2e; --muted: #3d4760; }   /* ink 15 : 1, muted 8.6 : 1 on the sky */
+body[data-theme="arena"] #slide h1 { font-family: 'Space Grotesk', var(--sys); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: -0.01em; }
+body[data-theme="arena"] #slide .idx { font: italic 800 13px 'Space Grotesk', var(--sys); letter-spacing: 0.08em; text-transform: uppercase; color: #e11d48; }
+body[data-theme="arena"] #slide .hook { background: #141a2e; color: #fff; border-radius: 0; transform: skewX(-10deg); }
+body[data-theme="arena"] #slide .hook > * { transform: skewX(10deg); }
+body[data-theme="arena"] #slide .hook i { background: #ffd23f; }
+body[data-theme="arena"] .actions, body[data-theme="arena"] #nav, body[data-theme="arena"] #dhint { background: rgba(255, 255, 255, 0.9); border-radius: 4px; box-shadow: 0 8px 24px rgba(20, 30, 60, 0.18); }
+body[data-theme="arena"] .actions button, body[data-theme="arena"] #nav button { border-radius: 2px; font-family: 'Space Grotesk', var(--sys); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 13px; }
+body[data-theme="arena"] .actions button.primary { background: #ffd23f; color: #141a2e; }
+body[data-theme="arena"] .actions button.primary:hover { background: #ffdc66; }
+body[data-theme="arena"] .actions .codebtn { background: #141a2e; color: #fff; }
+body[data-theme="arena"] .actions .codebtn::before { background: rgba(20, 26, 46, 0.2); }
+body[data-theme="arena"].code-open .actions .codebtn { background: #e11d48; }
+body[data-theme="arena"] #demo .feedback:not(:empty) { display: block; width: fit-content; padding: 5px 10px; background: rgba(255, 255, 255, 0.9); border-radius: 3px; margin-bottom: 12px; }
+body[data-theme="arena"] #dots button.active i { background: #e11d48; }
+body[data-theme="arena"] #progress i { background: linear-gradient(90deg, #ffd23f, #ff8a3d, #e11d48); }
+body[data-theme="arena"] #mark { color: rgba(20, 26, 46, 0.05); font-style: italic; }
+.lbl.exit-sign { font: italic 800 13px 'Space Grotesk', var(--sys); letter-spacing: 0.1em; color: #fff; background: #16a34a; padding: 3px 12px; border-radius: 2px; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35); }
+
+/* ================================================================ Sci-fi tactic (station 11) */
+body[data-theme="scifi"] { --accent: #38bdf8; }
+body[data-theme="scifi"] :is(#slide, #demo, #nav, #dots, #dhint, #count) {
+  --ink: #eef6fc;           /* 15 : 1 on the dark corridor */
+  --ink-2: #eef6fc;
+  --muted: #a9bccb;         /* 9 : 1 */
+}
+body[data-theme="scifi"] #slide h1 { font-family: 'Space Grotesk', var(--sys); font-weight: 700; letter-spacing: -0.02em; text-transform: uppercase; text-shadow: 0 0 22px rgba(56, 189, 248, 0.3); }
+body[data-theme="scifi"] #slide .idx { font: 600 13px 'JetBrains Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #7dd3fc; }
+body[data-theme="scifi"] #slide .hook { background: rgba(14, 22, 32, 0.75); color: var(--ink); border-radius: 4px; box-shadow: inset 3px 0 0 #00f5d4, 0 0 0 1px rgba(56, 189, 248, 0.35); }
+body[data-theme="scifi"] #slide .hook i { background: #00f5d4; box-shadow: 0 0 8px #00f5d4; }
+body[data-theme="scifi"] .actions, body[data-theme="scifi"] #nav, body[data-theme="scifi"] #dhint {
+  background: rgba(12, 18, 26, 0.78); border-radius: 6px; box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+body[data-theme="scifi"] .actions button, body[data-theme="scifi"] #nav button { border-radius: 3px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+body[data-theme="scifi"] .actions button:hover, body[data-theme="scifi"] #nav button:hover { background: rgba(255, 255, 255, 0.08); }
+body[data-theme="scifi"] .actions button.primary { background: #38bdf8; color: #06121c; }   /* 9.6 : 1 */
+body[data-theme="scifi"] .actions .codebtn { background: rgba(0, 245, 212, 0.12); color: #5ff8e2; }
+body[data-theme="scifi"] .actions .codebtn::before { background: rgba(255, 255, 255, 0.18); }
+body[data-theme="scifi"].code-open .actions .codebtn { background: #0d9488; color: #fff; }
+body[data-theme="scifi"] .feedback b { color: #7dd3fc; }
+body[data-theme="scifi"] #dots i { background: rgba(255, 255, 255, 0.28); }
+body[data-theme="scifi"] #dots button.active i { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+body[data-theme="scifi"] #progress i { background: linear-gradient(90deg, #00f5d4, #38bdf8); box-shadow: 0 0 10px #38bdf8; }
+body[data-theme="scifi"] #mark { color: rgba(255, 255, 255, 0.04); }
+/* comic: the demo's sentence in a caption box, so it reads over the yellow floor */
+body[data-theme="comic"] #demo .feedback:not(:empty) { display: block; width: fit-content; padding: 6px 10px; background: #fff; border-radius: 4px; box-shadow: 0 0 0 2.5px #111, 3px 3px 0 2.5px #111; margin-bottom: 16px; }
+
+/* ================================================================ Muzeul epocilor (station 12) */
+body[data-theme="epoci"] { --accent: #5b3fd6; }   /* white on it 7.6 : 1 */
+body[data-theme="epoci"] #slide .idx { font: 600 12.5px 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+body[data-theme="epoci"] #slide h1 { word-spacing: 0.04em; }
+body[data-theme="epoci"] #progress i { background: linear-gradient(90deg, #6b8fb8, #2fb5e8, #5b3fd6, #ff7a59); }
+body[data-theme="epoci"] #dots button.active i { background: #5b3fd6; }
+body[data-theme="epoci"] .actions button.primary { background: #5b3fd6; color: #fff; }
+
+/* comic: the quiz screen on the iPad */
+body[data-theme="comic"] .qz { background: radial-gradient(circle, rgba(242, 92, 138, 0.12) 1.6px, transparent 2px) 0 0 / 14px 14px, #fffaf0; }
+body[data-theme="comic"] .qz-n { font: italic 800 14px 'Space Grotesk', var(--sys); color: #c1121f; }
+body[data-theme="comic"] .qz-dots i { border-radius: 4px !important; box-shadow: 0 0 0 2.5px #111, 2px 2px 0 2.5px #111; font-family: 'Space Grotesk', var(--sys); font-weight: 800; color: #111; }
+body[data-theme="comic"] .qz-dots i.on { background: #ffd23f; color: #111; box-shadow: 0 0 0 2.5px #111, 2px 2px 0 2.5px #111; }
+body[data-theme="comic"] .qz-q { font: 800 23px/1.25 'Space Grotesk', var(--sys); letter-spacing: -0.01em; color: #111; }
+body[data-theme="comic"] .qz-a { border-radius: 6px; background: #fff; color: #111; font-family: 'Space Grotesk', var(--sys); font-weight: 600; box-shadow: 0 0 0 3px #111, 4px 4px 0 3px #111; margin: 0 6px 6px 3px; }
+body[data-theme="comic"] .qz-a b { border-radius: 4px; background: #ffd23f; color: #111; box-shadow: inset 0 0 0 2px #111; }
+body[data-theme="comic"] .qz-a.right { background: #2a9d55; color: #fff; transform: rotate(-1deg) scale(1.02); }
+body[data-theme="comic"] .qz-a.wrong { background: #e63946; color: #fff; transform: rotate(1deg); }
+body[data-theme="comic"] .qz-a.right b, body[data-theme="comic"] .qz-a.wrong b { background: #fff; color: #111; }
+body[data-theme="comic"] .qz-a { transition: background 0.3s, color 0.3s, opacity 0.3s, transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+body[data-theme="comic"] .qz-hint { font-family: 'Space Grotesk', var(--sys); color: #3b3b3b; }
+body[data-theme="comic"] .ipados { box-shadow: 0 0 0 5px #111, 8px 8px 0 5px #111; }
+
+/* the status line can fall over 3D props (a dark drum behind dark text): give it its own
+   soft card so it always reads */
+#demo .feedback:not(:empty) { display: block; width: fit-content; max-width: 100%; padding: 5px 11px; border-radius: 9px; background: rgba(255, 255, 255, 0.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+body[data-theme="neon"] #demo .feedback:not(:empty), body[data-theme="scifi"] #demo .feedback:not(:empty) { background: rgba(8, 8, 24, 0.72); }
+body.hero-mode #demo .feedback:not(:empty) { background: none; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* text over the 3D scene: on 4:3 projectors the column is narrower, and a soft haze in the
+   page colour sits behind the words, so a prop passing behind them never makes them unreadable */
+@media (max-aspect-ratio: 3/2) and (min-width: 900px) {
+  #slide { max-width: min(38vw, 560px); }
+  #slide p { max-width: 38ch; }
+}
+#slide::before {
+  content: ""; position: absolute; z-index: -1; inset: -26px -44px -30px -44px;
+  border-radius: 48px; background: var(--scrim, rgba(255, 255, 255, 0.62)); filter: blur(22px);
+  transition: opacity 0.25s ease; pointer-events: none;
+}
+#slide:empty::before, body.text-out #slide::before, body.overview #slide::before { opacity: 0; }
+body[data-theme="neon"], body[data-theme="scifi"] { --scrim: rgba(6, 6, 22, 0.66); }
+body[data-theme="comic"] { --scrim: rgba(255, 248, 228, 0.7); }
+/* the game HUD starts right of the title */
+#gamehud { left: max(37vw, calc(var(--slide-r, 0px) + 28px)); }
