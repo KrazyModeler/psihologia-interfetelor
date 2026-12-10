@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notițe prezentator</title>
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+  :root { --fs: 24px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: #15161a; color: #eceae4; font: 16px/1.45 Inter, system-ui, sans-serif; display: flex; flex-direction: column; }
+  header { display: flex; align-items: baseline; gap: 12px; padding: 14px 18px 10px; border-bottom: 1px solid #2a2c33; }
+  .num { font: 700 18px/1 "JetBrains Mono", monospace; color: #ff8a65; white-space: nowrap; }
+  h1 { margin: 0; font: 700 22px/1.2 "Plus Jakarta Sans", Inter, sans-serif; flex: 1; }
+  .link { font-size: 12px; color: #8b8e96; white-space: nowrap; }
+  .link.on { color: #7fd99a; }
+  .wrap { flex: 1; display: flex; min-height: 0; }
+  main { flex: 1; overflow-y: auto; padding: 14px 18px 18px; }
+  .live { flex: 1.9; position: relative; display: flex; align-items: center; justify-content: center; padding: 12px; border-right: 1px solid #2a2c33; min-width: 0; }
+  .live video { width: 100%; height: 100%; object-fit: contain; display: none; cursor: pointer; touch-action: none; }
+  .live.on video { display: block; }
+  .live.on .ask { display: none; }
+  .ask { text-align: center; color: #8b8e96; font-size: 14px; max-width: 340px; }
+  .ask button { padding: 0 22px; margin-bottom: 10px; background: #ffd54f; color: #15161a; }
+  .ask button:hover { background: #ffe082; }
+  body.solo .live { display: none; }
+  @media (max-width: 900px) { .wrap { flex-direction: column; } .live { flex: none; height: 46vh; border-right: 0; border-bottom: 1px solid #2a2c33; } }
+  .row { margin: 0 0 14px; }
+  .lab { display: block; font: 700 12px/1.4 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8b8e96; margin-bottom: 2px; }
+  .row.q .lab { color: #ff8a65; }
+  .row.say .lab { color: #ffd54f; }
+  .row.say .txt { font-size: var(--fs); line-height: 1.4; color: #fff; }
+  .txt { font-size: calc(var(--fs) * 0.72); }
+  kbd { font: 600 0.85em/1 "JetBrains Mono", monospace; background: #eceae4; color: #15161a; border-radius: 4px; padding: 1px 5px; }
+  code { font: 500 0.9em/1 "JetBrains Mono", monospace; background: #2a2c33; border-radius: 4px; padding: 1px 4px; }
+  ol { margin: 4px 0 0; padding-left: 22px; } ol li { margin: 4px 0; } ol em { color: #7fd99a; font-style: normal; font-weight: 600; display: block; }
+  footer { display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-top: 1px solid #2a2c33; }
+  .next { flex: 1; font-size: 14px; color: #8b8e96; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .next b { color: #c9c7c0; font-weight: 600; }
+  button { min-width: 48px; min-height: 48px; border: 0; border-radius: 12px; background: #2a2c33; color: #eceae4; font: 600 18px/1 Inter, sans-serif; cursor: pointer; }
+  button:hover { background: #363943; }
+  button.sm { min-width: 44px; min-height: 44px; font-size: 15px; }
+</style>
+</head>
+<body>
+<header><span class="num" id="num"></span><h1 id="title"></h1><span class="link" id="link">separat</span></header>
+<div class="wrap">
+  <div class="live" id="live">
+    <video id="v" autoplay muted playsinline></video>
+    <div class="ask"><button id="share">Arată prezentarea aici</button><br>Alege fila „Psihologia interfețelor” din fereastra Chrome. Ce apeși aici se apasă și pe proiector.</div>
+  </div>
+  <main id="rows"></main>
+</div>
+<footer>
+  <div class="next" id="next"></div>
+  <button class="sm" id="smaller" aria-label="Text mai mic">A-</button>
+  <button class="sm" id="bigger" aria-label="Text mai mare">A+</button>
+  <button id="prev" aria-label="Stația anterioară">&larr;</button>
+  <button id="fwd" aria-label="Stația următoare">&rarr;</button>
+</footer>
+<script src="js/notite-data.js"></script>
+<script>
+// Presenter notes. Opened with N from the presentation, it follows the slides and sends
+// the keys pressed here back to the presentation. Opened on its own (a phone, a second
+// device), the arrows step through the notes by hand.
+const NOTES = window.NOTITE, $ = (id) => document.getElementById(id);
+let cur = 0, linked = false;
+const CLS = { 'Întrebi': 'q', 'Spui': 'say' };
+
+function show(i) {
+  cur = Math.max(0, Math.min(NOTES.length - 1, i));
+  const n = NOTES[cur], last = NOTES.length - 1;
+  $('num').textContent = `${n.num} / ${String(last).padStart(2, '0')}`;
+  $('title').textContent = n.title;
+  $('rows').innerHTML = n.rows.map(([lab, txt]) =>
+    `<div class="row ${CLS[lab] || ''}"><span class="lab">${lab}</span><div class="txt">${txt}</div></div>`).join('');
+  $('rows').scrollTop = 0;
+  const nx = NOTES[cur + 1];
+  $('next').innerHTML = nx ? `Urmează: <b>${nx.num} ${nx.title}</b>` : 'Ultima stație';
+  document.title = `Notițe: ${n.num} ${n.title}`;
+}
+
+function press(key) {
+  if (linked && window.opener && !window.opener.closed) { window.opener.postMessage({ type: 'notite-key', key }, '*'); return; }
+  if (key === 'ArrowRight' || key === ' ' || key === 'PageDown') show(cur + 1);
+  else if (key === 'ArrowLeft' || key === 'PageUp') show(cur - 1);
+  else if (key === 'Home') show(0);
+  else if (key === 'End') show(NOTES.length - 1);
+}
+
+addEventListener('message', (e) => {
+  const d = e.data;
+  if (!d || d.type !== 'notite') return;
+  linked = true;
+  if (d.w) deck = { w: d.w, h: d.h };
+  $('link').textContent = 'legat de prezentare';
+  $('link').classList.add('on');
+  show(d.i);
+});
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'n' || e.key === 'N' || e.key === 'f' || e.key === 'F') return;
+  if (['ArrowRight', 'ArrowLeft', ' ', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) e.preventDefault();
+  press(e.key);
+});
+$('prev').onclick = () => press('ArrowLeft');
+$('fwd').onclick = () => press('ArrowRight');
+
+let fs = +localStorage.getItem('notite-fs') || 24;
+const setFs = (v) => { fs = Math.max(16, Math.min(40, v)); document.documentElement.style.setProperty('--fs', fs + 'px'); localStorage.setItem('notite-fs', fs); };
+$('smaller').onclick = () => setFs(fs - 2);
+$('bigger').onclick = () => setFs(fs + 2);
+setFs(fs);
+
+// ---- live view: a capture of the presentation tab; clicks, drags and the wheel on it
+// are sent to the presentation at the same spot (as fractions of its window)
+const live = $('live'), v = $('v');
+let deck = { w: 16, h: 9 };
+$('share').onclick = async () => {
+  try {
+    const stream = await navigator.mediaDevices.getDisplayMedia({
+      video: { displaySurface: 'browser', frameRate: 30 }, audio: false,
+      preferCurrentTab: false, selfBrowserSurface: 'exclude', surfaceSwitching: 'include' });
+    v.srcObject = stream;
+    live.classList.add('on');
+    stream.getVideoTracks()[0].addEventListener('ended', () => { live.classList.remove('on'); v.srcObject = null; });
+  } catch (err) { /* the picker was closed */ }
+};
+// Where on the presentation a point of the video falls. A window capture can carry the
+// browser's title bar on top, so a taller picture than the deck is cut from the top.
+function spot(e) {
+  const r = v.getBoundingClientRect(), VW = v.videoWidth, VH = v.videoHeight;
+  if (!VW || !VH) return null;
+  const k = Math.min(r.width / VW, r.height / VH);
+  const px = (e.clientX - r.left - (r.width - VW * k) / 2) / k;
+  const py = (e.clientY - r.top - (r.height - VH * k) / 2) / k;
+  const ch = Math.min(VH, VW * deck.h / deck.w), top = VH - ch;
+  const x = px / VW, y = (py - top) / ch;
+  return x >= 0 && x <= 1 && y >= 0 && y <= 1 ? { x, y } : null;
+}
+const ptr = (kind, p, extra = {}) => {
+  if (p && linked && window.opener && !window.opener.closed) window.opener.postMessage({ type: 'notite-ptr', kind, x: p.x, y: p.y, ...extra }, '*');
+};
+let down = false;
+v.addEventListener('pointerdown', (e) => { const p = spot(e); if (!p) return; down = true; v.setPointerCapture(e.pointerId); ptr('down', p); });
+v.addEventListener('pointermove', (e) => { if (down) ptr('move', spot(e) || null); });
+v.addEventListener('pointerup', (e) => { if (!down) return; down = false; ptr('up', spot(e) || { x: -1, y: -1 }); });
+v.addEventListener('wheel', (e) => { e.preventDefault(); ptr('wheel', spot(e), { dy: e.deltaY, dx: e.deltaX }); }, { passive: false });
+v.addEventListener('contextmenu', (e) => e.preventDefault());
+
+show(0);
+if (window.opener) window.opener.postMessage({ type: 'notite-ready' }, '*');
+else document.body.classList.add('solo');
+</script>
+</body>
+</html>

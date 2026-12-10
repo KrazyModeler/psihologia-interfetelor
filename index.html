@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psihologia interfețelor</title>
+<meta name="claude:search" content="Prezentare 3D interactivă despre psihologia interfețelor: legea lui Fitts, legea lui Hick, dark patterns, doomscrolling, testul A/B, daltonism, viteza percepută și UI în jocuri. Fiecare slide are telefoane și ecrane pe care se poate apăsa, plus un quiz la final. Se navighează cu săgețile sau cu butoanele de jos.">
+
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/apple.css">
+<link rel="stylesheet" href="css/apple-p1.css">
+<link rel="stylesheet" href="css/apple-p2.css">
+<link rel="stylesheet" href="css/apple-p3.css">
+<link rel="stylesheet" href="css/apple-p4.css">
+<link rel="stylesheet" href="css/apple-ui.css">
+<link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+<div id="mark"></div>
+<canvas id="gl"></canvas>
+<div id="screens"></div>
+<div id="labels"></div>
+
+<section id="slide"></section>
+
+<div id="demo"><div class="feedback"></div><div class="actions"></div></div>
+
+<nav id="nav">
+  <button id="prev" title="Înapoi (←)"><svg viewBox="0 0 9 15"><path d="M7.5 1.5 1.5 7.5l6 6"/></svg></button>
+  <button id="count" title="Sari la o stație"></button>
+  <button id="next" title="Înainte (→)"><svg viewBox="0 0 9 15"><path d="m1.5 1.5 6 6-6 6"/></svg></button>
+</nav>
+<div id="jump"></div>
+<nav id="dots"></nav>
+<div id="progress"><i></i></div>
+
+<button id="dhint" title="Detalii și cod"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#e84a27" stroke-width="1.4"/><rect x="7.25" y="7" width="1.5" height="4.6" rx="0.75" fill="#e84a27"/><circle cx="8" cy="4.8" r="0.95" fill="#e84a27"/></svg><span>Detalii</span><kbd>D</kbd></button>
+<aside id="details"><button class="close" title="Închide (D)">×</button><div class="d-inner"></div></aside>
+
+<aside id="code"><div class="cc-h"><span class="dots"><i></i><i></i><i></i></span><span class="cc-t"></span></div><pre></pre></aside>
+<div id="toast"></div>
+<div id="note" title="Închide (I)"><div class="nt-h"><i></i><span>Știai că?</span><em>acum</em></div><div class="nt-b"></div></div>
+<!-- deuteranopia filter (Machado 2009, severity 1.0), used by the accessibility station -->
+<svg width="0" height="0" style="position:absolute"><filter id="deutan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter></svg>
+
+<div id="loader">
+  <div class="ld-k">Design de interfețe</div>
+  <div class="ld-t">Psihologia interfețelor</div>
+  <div class="ld-bar"><i></i></div>
+</div>
+
+<!-- Tot codul, strans de build.bat. Pentru editare: dev.html + start.bat -->
+<script src="dist/app.js"></script>
+</body>
+</html>
