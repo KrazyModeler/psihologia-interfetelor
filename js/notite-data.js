@@ -28,7 +28,7 @@ window.NOTITE = [
    ],
    [
     "Spui",
-    "În 1954, psihologul Paul Fitts a demonstrat ceva simplu: nimerim mai repede un buton mare și apropiat. Companiile știu asta și folosesc regula în avantajul lor: butonul pe care vor ele să-l apeși e mare, iar cel pe care îl cauți tu e de multe ori mic."
+    "Legea lui Fitts demonstrează ceva simplu: nimerim mai repede un buton mare, apropiat și comod pentru noi. Această regulă este folosită de companii în avantajul lor, ca să te facă să apeși pe ce vor ele."
    ],
    [
     "Apeși",
@@ -64,7 +64,7 @@ window.NOTITE = [
    ],
    [
     "Spui",
-    "Cercetătorii au urmărit cu camere speciale unde se uită oamenii pe o pagină. Citim titlul, o parte din al doilea rând, apoi doar începutul rândurilor, așa că privirea desenează un F. Pentru noi, la Media Digitală, asta contează mult: titlul și primele cuvinte ale fiecărui rând fac aproape toată treaba."
+    "În 2006, Jakob Nielsen și echipa Nielsen Norman Group au urmărit cu camere speciale unde se uită 232 de oameni pe mii de pagini web. Citim titlul, o parte din al doilea rând, apoi doar începutul rândurilor, așa că privirea desenează un F. Pentru noi, la Media Digitală, asta contează mult: titlul și primele cuvinte ale fiecărui rând fac aproape toată treaba."
    ],
    [
     "Apeși",
@@ -236,7 +236,7 @@ window.NOTITE = [
  },
  {
   "num": "13",
-  "title": "Mulțumim! Întrebări?",
+  "title": "Mulțumesc! Întrebări?",
   "rows": [
    [
     "Spui",
